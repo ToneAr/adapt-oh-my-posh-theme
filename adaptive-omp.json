@@ -11,7 +11,7 @@
         {
           "type": "text",
           "style": "plain",
-          "template": "\u256d\u2500",
+          "template": "\u258e",
           "foreground_templates": [
             "{{ .Env.ACCENT_DIM }}"
           ],
@@ -149,7 +149,7 @@
         {
           "type": "text",
           "style": "plain",
-          "template": "\u251c\u2500",
+          "template": "\u258e",
           "foreground_templates": [
             "{{ .Env.ACCENT_DIM }}"
           ],
@@ -323,7 +323,7 @@
         {
           "type": "text",
           "style": "plain",
-          "template": "\u2570\u2500",
+          "template": "\u258e",
           "foreground_templates": [
             "{{ .Env.ACCENT_DIM }}"
           ],
@@ -332,7 +332,7 @@
         {
           "type": "status",
           "style": "plain",
-          "template": " \uf00d {{ .Code }}",
+          "template": " \uf00d {{ .Code }}{{ $r := reason .Code }}{{ if and (gt .Code 1) $r (ne $r (toString .Code)) }} <p:muted>{{ $r }}</>{{ end }}",
           "foreground": "p:terminal:red",
           "options": {
             "always_enabled": false
@@ -352,7 +352,7 @@
     }
   ],
   "transient_prompt": {
-    "template": "\u276f ",
+    "template": "<p:muted>{{ now | date \"15:04:05\" }}</> \u276f ",
     "foreground_templates": [
       "{{ if gt .Code 0 }}p:terminal:red{{ end }}",
       "{{ .Env.ACCENT_COLOR }}"
@@ -360,12 +360,180 @@
     "foreground": "p:terminal:blue"
   },
   "secondary_prompt": {
-    "template": "\u2570\u2500 \u276f\u276f ",
+    "template": "\u258e \u276f\u276f ",
     "foreground_templates": [
-      "{{ .Env.ACCENT_COLOR }}"
+      "{{ .Env.ACCENT_DIM }}"
     ],
-    "foreground": "p:terminal:blue"
+    "foreground": "p:muted"
   },
+  "tooltips_action": "replace",
+  "tooltips": [
+    {
+      "type": "git",
+      "tips": [
+        "git",
+        "g",
+        "lazygit",
+        "gh"
+      ],
+      "style": "plain",
+      "foreground": "p:muted",
+      "template": " \uf417 {{ substr 0 7 .Commit.Sha }} {{ trunc 48 .Commit.Subject }} \u00b7 {{ ago .Commit.Timestamp | durationRound }} ago{{ if gt .Ahead 0 }} <p:terminal:green>\u2191{{ .Ahead }}</>{{ end }}{{ if gt .Behind 0 }} <p:terminal:red>\u2193{{ .Behind }}</>{{ end }}{{ if gt .StashCount 0 }} \uf01c {{ .StashCount }}{{ end }} ",
+      "options": {
+        "fetch_status": true,
+        "fetch_stash_count": true
+      }
+    },
+    {
+      "type": "docker",
+      "tips": [
+        "docker",
+        "docker-compose",
+        "podman",
+        "lazydocker"
+      ],
+      "style": "plain",
+      "foreground": "p:terminal:blue",
+      "template": " \uf308 {{ .Context }} ",
+      "options": {
+        "display_mode": "context"
+      }
+    },
+    {
+      "type": "kubectl",
+      "tips": [
+        "kubectl",
+        "k",
+        "helm",
+        "k9s",
+        "kubectx",
+        "kubens"
+      ],
+      "style": "plain",
+      "foreground": "p:terminal:cyan",
+      "template": " \udb84\udcfe {{ .Context }}{{ if .Namespace }} <p:muted>\u00b7</> {{ .Namespace }}{{ end }} "
+    },
+    {
+      "type": "aws",
+      "tips": [
+        "aws",
+        "terraform",
+        "tf",
+        "cdk",
+        "sam"
+      ],
+      "style": "plain",
+      "foreground": "p:terminal:yellow",
+      "template": " \uf270 {{ .Profile }}{{ if .Region }} <p:muted>\u00b7</> {{ .Region }}{{ end }} "
+    },
+    {
+      "type": "az",
+      "tips": [
+        "az",
+        "azd",
+        "terraform",
+        "tf",
+        "func",
+        "bicep"
+      ],
+      "style": "plain",
+      "foreground": "p:terminal:blue",
+      "template": " \uebd8 {{ .Name }} "
+    },
+    {
+      "type": "gcp",
+      "tips": [
+        "gcloud",
+        "gsutil",
+        "bq",
+        "terraform",
+        "tf"
+      ],
+      "style": "plain",
+      "foreground": "p:terminal:red",
+      "template": " \ue7b2 {{ .Project }} "
+    },
+    {
+      "type": "node",
+      "tips": [
+        "node",
+        "npm",
+        "npx",
+        "pnpm",
+        "yarn"
+      ],
+      "style": "plain",
+      "foreground": "p:terminal:green",
+      "template": "{{ if .Full }} \ue718 {{ .Full }} {{ end }}",
+      "hide_if_segment": true,
+      "options": {
+        "display_mode": "always",
+        "home_enabled": true
+      }
+    },
+    {
+      "type": "python",
+      "tips": [
+        "python",
+        "python3",
+        "pip",
+        "pip3",
+        "uv",
+        "poetry"
+      ],
+      "style": "plain",
+      "foreground": "p:terminal:yellow",
+      "template": "{{ if .Full }} \ue235 {{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }} {{ end }}",
+      "hide_if_segment": true,
+      "options": {
+        "display_mode": "always",
+        "home_enabled": true
+      }
+    },
+    {
+      "type": "rust",
+      "tips": [
+        "cargo",
+        "rustc",
+        "rustup"
+      ],
+      "style": "plain",
+      "foreground": "p:terminal:red",
+      "template": "{{ if .Full }} \ue7a8 {{ .Full }} {{ end }}",
+      "hide_if_segment": true,
+      "options": {
+        "display_mode": "always",
+        "home_enabled": true
+      }
+    },
+    {
+      "type": "go",
+      "tips": [
+        "go"
+      ],
+      "style": "plain",
+      "foreground": "p:terminal:cyan",
+      "template": "{{ if .Full }} \ue627 {{ .Full }} {{ end }}",
+      "hide_if_segment": true,
+      "options": {
+        "display_mode": "always",
+        "home_enabled": true
+      }
+    },
+    {
+      "type": "dotnet",
+      "tips": [
+        "dotnet"
+      ],
+      "style": "plain",
+      "foreground": "p:terminal:magenta",
+      "template": "{{ if .Full }} \ue77f {{ .Full }} {{ end }}",
+      "options": {
+        "display_mode": "always",
+        "home_enabled": true
+      }
+    }
+  ],
   "palette": {
     "muted": "#5c6370",
     "terminal:background": "#282c34",

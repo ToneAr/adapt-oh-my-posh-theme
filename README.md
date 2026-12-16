@@ -25,16 +25,16 @@ branch name plus a dirty marker.
 The prompt is always three lines, so long paths never push the cursor off screen:
 
 ```
-╭─ [os │ shell]  user  branch ≡ ✎ ?2 ☑ +1                 ⧗ 3.2s  ◷ 12:45  ▮ 80%
-├─ [~ › repos › project › src]                                       ⬢ 22.1.0
-╰─ ✕ 1 ❯
+▎ [os │ shell]  user  branch ≡ ✎ ?2 ☑ +1                   ⧗ 3.2s  ◷ 12:45  ▮ 80%
+▎ [~ › repos › project › src]                                         ⬢ 22.1.0
+▎ ✕ 130 SIGINT ❯                                          (tooltips appear here)
 ```
 
 | Line | Left | Right |
 | ---- | ---- | ----- |
 | 1 | OS + shell pill, user (and host over SSH), git branch and status | slow-command duration (over 500ms), clock, battery |
 | 2 | current path | node / python / rust / go versions |
-| 3 | exit code of the last command (on failure) and the input marker | |
+| 3 | exit code and its reason (`SIGINT`, `NOTFOUND`, ...) on failure, and the input marker | tooltips for the command being typed |
 
 The right-hand blocks are hidden rather than wrapped when they don't fit.
 
@@ -47,8 +47,29 @@ The right-hand blocks are hidden rather than wrapped when they don't fit.
 | under 60 columns | user name hidden; git shows a 16-character branch name with a `●` dirty marker |
 | under 50 columns | clock and battery hidden |
 
-In fish, zsh, PowerShell and cmd, previous prompts collapse to a single `❯`
-(transient prompt) to keep scrollback compact.
+### Scrollback
+In fish, zsh, PowerShell and cmd, previous prompts collapse to the time the
+command was run, e.g. `13:08:44 ❯ npm run dev` (transient prompt), keeping
+scrollback compact while still showing when each command ran.
+
+### Tooltips
+While typing certain commands, extra context appears on the right of the input
+line (fish, zsh, PowerShell and cmd only):
+
+| Typing | Shows |
+| ------ | ----- |
+| `git`, `g`, `gh`, `lazygit` | last commit hash, subject and age, commits ahead/behind, stash count |
+| `docker`, `docker-compose`, `podman`, `lazydocker` | Docker context |
+| `kubectl`, `k`, `helm`, `k9s`, `kubectx`, `kubens` | Kubernetes context and namespace |
+| `aws`, `cdk`, `sam`, `terraform`, `tf` | AWS profile and region |
+| `az`, `azd`, `func`, `bicep`, `terraform`, `tf` | Azure subscription |
+| `gcloud`, `gsutil`, `bq`, `terraform`, `tf` | Google Cloud project |
+| `node`, `npm`, `npx`, `pnpm`, `yarn` | Node version |
+| `python`, `pip`, `uv`, `poetry` | Python version and virtual environment |
+| `cargo`, `rustc`, `rustup` / `go` / `dotnet` | Rust / Go / .NET version |
+
+Cloud and container hints only appear when that tool is configured, and the
+language hints are skipped when line 2 already shows the same version.
 
 ## Environment Setup
 This theme expects the following environment variables to be set, all as
