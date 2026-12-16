@@ -5,12 +5,14 @@ Designed to work with my [fish setup](https://github.com/ToneAr/.fish).
 
 ## Preview
 Wide terminal: git status and user on the first line, the full path on its own
-line, toolchain versions on the right.
+line, toolchain versions and the last command's duration on the right. Earlier
+prompts collapse to the time each command ran, and an interrupted command shows
+its signal.
 
 ![blue-sample](./resources/images/blue-sample.png)
 
 Medium terminal: long paths fold their middle folders (the git repository root is
-always kept) and a failed command shows its exit code.
+always kept) and a failed command shows its exit code and reason.
 
 ![purple-sample](./resources/images/purple-sample.png)
 
@@ -18,6 +20,11 @@ Narrow terminal: the right-hand side is dropped and git collapses to a short
 branch name plus a dirty marker.
 
 ![red-sample](./resources/images/red-sample.png)
+
+Tooltips: typing `git` shows the last commit, its age and how far ahead/behind
+the branch is; typing a language tool shows its version.
+
+![tooltip-sample](./resources/images/tooltip-sample.png)
 
 ![yellow-sample](./resources/images/yellow-sample.png)
 
